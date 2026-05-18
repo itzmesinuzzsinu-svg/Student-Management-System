@@ -1,0 +1,39 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" type="text/css" href="{% static 'css/style.css' %}">
+</head>
+</head>
+<body>
+    <h1>Delete student</h1>
+    <p>Are you sure you want to delete <b> {{ student.name }}</b>?</p>
+    <form method="post">
+        {% csrf_token %}
+        <div class="form-group">
+        <label>Name:</label>
+        <input type="text" name="name" value="{{ student.name }}" readonly>
+        </div>
+        <div class="form-group">
+        <label>Age:</label>
+        <input type="number" name="age" value="{{ student.age }}" readonly>
+        </div>
+        <div class="form-group">
+        <label>Course:</label>
+        <input type="text" name="course" value="{{ student.course }}" readonly>
+        </div>
+        <button class="btn-delete" type="submit">Yes, delete</button>
+        
+        
+    </form>
+
+    <br>
+    
+    <a href="{% url 'home'%}" class="btn-add">Cancel</a>
+    
+    
+</body>
+</html>

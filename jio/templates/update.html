@@ -1,0 +1,31 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <h1>Update student</h1>
+    <form method="post">
+        {% csrf_token %}
+        <div class="form-group">
+        <label>Name:</label>
+        <input type="text" name="name" value="{{ student.name }}">
+        </div>
+        <div class="form-group">
+        <label>Age:</label>
+        <input type="number" name="age" value="{{ student.age }}">
+        </div>
+        <div class="form-group">
+        <label>Course:</label>
+        <input type="text" name="course" value="{{ student.course }}">
+        </div>
+        <button type="submit">Update</button>
+    </form>
+
+    <a href ="{% url 'home'%}" class ="btn-add"> Cancel</a>
+</body>
+</html>
